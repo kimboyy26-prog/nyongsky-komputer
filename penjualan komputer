@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyongsky Komputer · Toko Komputer & Aksesoris</title>
+  <!-- Google Font & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6f8fc;
+      color: #1e1e2a;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header */
+    header {
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      border-bottom: 1px solid rgba(0,0,0,0.02);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(4px);
+      background: rgba(255,255,255,0.92);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo i {
+      color: #1a4b7a;
+      font-size: 2rem;
+    }
+    .logo-text {
+      background: linear-gradient(145deg, #1e2b3c, #2a3f54);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo-sub {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #3a5e7e;
+      background: #eaf1fa;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-left: 6px;
+      -webkit-text-fill-color: #2a4a6a;
+      letter-spacing: 0.3px;
+      border: 1px solid #d3e2f0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2f4057;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-links a:hover {
+      color: #1a4b7a;
+    }
+    .nav-links a i {
+      margin-right: 6px;
+      color: #3a5e7e;
+    }
+
+    .cart-icon {
+      background: #eef3f9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #1e2b3c;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+    .cart-icon i {
+      font-size: 1.2rem;
+      color: #1a4b7a;
+    }
+    .cart-icon:hover {
+      background: #e2eaf3;
+      border-color: #b6cedf;
+      cursor: default;
+    }
+
+    /* hero */
+    .hero {
+      padding: 2.5rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0,0,0,0.02);
+      margin-bottom: 2.5rem;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1e2b3c;
+    }
+    .hero h1 span {
+      color: #2a5c8a;
+      font-weight: 300;
+    }
+    .hero p {
+      color: #3a4d62;
+      max-width: 400px;
+      margin-top: 0.5rem;
+    }
+    .hero-badge {
+      background: #eaf1fa;
+      padding: 0.5rem 1.5rem;
+      border-radius: 60px;
+      color: #1a4b7a;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #d3e2f0;
+    }
+
+    /* kategori */
+    .kategori-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+      justify-content: center;
+    }
+    .kategori-item {
+      background: white;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+      border: 1px solid #e8edf5;
+      font-weight: 500;
+      color: #1f3347;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+    .kategori-item i {
+      color: #2a5c8a;
+      font-size: 1rem;
+    }
+    .kategori-item:hover {
+      background: #f0f5fd;
+      border-color: #b8cee2;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 40, 80, 0.02);
+    }
+
+    /* produk grid */
+    .section-title {
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: #1e2b3c;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title i {
+      color: #2a5c8a;
+      font-size: 1.8rem;
+    }
+
+    .produk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem 1.8rem;
+      margin-bottom: 4rem;
+    }
+
+    .produk-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.8rem 1.2rem 1.6rem;
+      box-shadow: 0 8px 24px rgba(0, 20, 40, 0.02);
+      border: 1px solid #edf2f9;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(2px);
+    }
+    .produk-card:hover {
+      transform: translateY(-8px);
+      border-color: #c7dbe9;
+      box-shadow: 0 20px 40px rgba(26, 75, 122, 0.06);
+    }
+
+    .produk-icon {
+      font-size: 2.6rem;
+      color: #1f3b54;
+      background: #eaf1fa;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+      transition: 0.2s;
+    }
+    .produk-card:hover .produk-icon {
+      background: #d7e4f2;
+      color: #12314b;
+    }
+
+    .produk-nama {
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: #1b2d40;
+    }
+    .produk-deskripsi {
+      color: #4a6079;
+      font-size: 0.9rem;
+      margin: 0.4rem 0 1rem;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .produk-harga {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #1a3d5e;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.8rem;
+    }
+    .produk-harga small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #5b748d;
+      margin-left: 6px;
+    }
+    .btn-beli {
+      background: #1e2b3c;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s;
+      cursor: pointer;
+      border: 1px solid transparent;
+      margin-top: 4px;
+      letter-spacing: -0.01em;
+    }
+    .btn-beli i {
+      font-size: 0.9rem;
+    }
+    .btn-beli:hover {
+      background: #2a405a;
+      border-color: #b0c9dd;
+      transform: scale(1.01);
+    }
+
+    .label-stok {
+      background: #dce8f2;
+      color: #1f3f5a;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      align-self: flex-start;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+    .label-stok i {
+      margin-right: 4px;
+      font-size: 0.6rem;
+    }
+
+    /* footer */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #eaf0f6;
+      padding: 2rem 0;
+      margin-top: 1rem;
+      color: #2f4057;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-inner p i {
+      color: #2a5c8a;
+      margin: 0 4px;
+    }
+    .footer-social a {
+      color: #3a5e7e;
+      margin-left: 1.5rem;
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+    .footer-social a:hover {
+      color: #1a3d5e;
+    }
+
+    /* responsive */
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .cart-icon {
+        align-self: center;
+      }
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .kategori-grid {
+        gap: 0.6rem;
+      }
+      .logo {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <i class="fas fa-microchip"></i>
+        <span class="logo-text">Nyongsky Komputer</span>
+        <span class="logo-sub"><i class="fas fa-store-alt"></i> official</span>
+      </div>
+      <div class="nav-links">
+        <a href="#"><i class="fas fa-laptop"></i> Komputer</a>
+        <a href="#"><i class="fas fa-hdd"></i> SSD/Hardisk</a>
+        <a href="#"><i class="fas fa-battery-three-quarters"></i> Batre</a>
+        <a href="#"><i class="fas fa-mouse"></i> Mouse</a>
+        <a href="#"><i class="fas fa-headphones"></i> Lainnya</a>
+      </div>
+      <div class="cart-icon">
+        <i class="fas fa-shopping-bag"></i> <span>Rp 0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <h1>Nyongsky <span>Komputer</span> · Solusi Teknologi</h1>
+        <p>Komputer, SSD, hardisk, baterai laptop, mouse & aksesoris premium terpercaya.</p>
+      </div>
+      <div class="hero-badge">
+        <i class="fas fa-truck-fast"></i>  Gratis ongkir*
+      </div>
+    </div>
+
+    <!-- kategori filter (elegan) -->
+    <div class="kategori-grid">
+      <span class="kategori-item"><i class="fas fa-laptop"></i> Laptop</span>
+      <span class="kategori-item"><i class="fas fa-desktop"></i> PC</span>
+      <span class="kategori-item"><i class="fas fa-memory"></i> SSD</span>
+      <span class="kategori-item"><i class="fas fa-database"></i> Hardisk</span>
+      <span class="kategori-item"><i class="fas fa-bolt"></i> Baterai</span>
+      <span class="kategori-item"><i class="fas fa-mouse"></i> Mouse</span>
+      <span class="kategori-item"><i class="fas fa-keyboard"></i> Keyboard</span>
+      <span class="kategori-item"><i class="fas fa-plug"></i> Adaptor</span>
+    </div>
+
+    <!-- daftar produk -->
+    <div class="section-title">
+      <i class="fas fa-cubes"></i> Produk unggulan Nyongsky
+    </div>
+    <div class="produk-grid">
+      <!-- 1. Laptop -->
+      <div class="produk-card">
+        <div class="produk-icon"><i class="fas fa-laptop"></i></div>
+        <span class="label-stok"><i class="fas fa-circle" style="color:#2b7a4b;"></i> ready</span>
+        <div class="produk-nama">ZenBook S 13</div>
+        <div class="produk-deskripsi">Intel Core i7, 16GB, SSD 512GB, OLED</div>
+        <div class="produk-harga">Rp 16.999.000 <small>+garansi</small></div>
+        <button class="btn-beli"><i class="fas fa-cart-plus"></i> Beli</button>
+      </div>
+      <!-- 2. SSD NVMe -->
+      <div class="produk-card">
+        <div class="produk-icon"><i class="fas fa-microchip"></i></div>
+        <span class="label-stok"><i class="fas fa-circle" style="color:#2b7a4b;"></i> stok 15</span>
+        <div class="produk-nama">SSD NVMe 1TB</div>
+        <div class="produk-deskripsi">Gen4, baca 7000 MB/s, heatsink</div>
+        <div class="produk-harga">Rp 1.849.000 <small>garansi 5th</small></div>
+        <button class="btn-beli"><i class="fas fa-cart-plus"></i> Beli</button>
+      </div>
+      <!-- 3. Hardisk eksternal -->
+      <div class="produk-card">
+        <div class="produk-icon"><i class="fas fa-hdd"></i></div>
+        <span class="label-stok"><i class="fas fa-circle" style="color:#2b7a4b;"></i> ready</span>
+        <div class="produk-nama">HDD Eksternal 4TB</div>
+        <div class="produk-deskripsi">USB 3.2, portabel, backup</div>
+        <div class="produk-harga">Rp 1.399.000 <small>+case</small></div>
+        <button class="btn-beli"><i class="fas fa-cart-plus"></i> Beli</button>
+      </div>
+      <!-- 4. Baterai laptop -->
+      <div class="produk-card">
+        <div class="produk-icon"><i class="fas fa-battery-three-quarters"></i></div>
+        <span class="label-stok"><i class="fas fa-circle" style="color:#b37b2b;"></i> preorder</span>
+        <div class="produk-nama">Baterai Laptop 6-cell</div>
+        <div class="produk-deskripsi">Li-ion 5200mAh, kompatibel Asus/Dell</div>
+        <div class="produk-harga">Rp 689.000 <small>plus tools</small></div>
+        <button class="btn-beli"><i class="fas fa-cart-plus"></i> Beli</button>
+      </div>
+      <!-- 5. Mouse wireless -->
+      <div class="produk-card">
+        <div class="produk-icon"><i class="fas fa-mouse"></i></div>
+        <span class="label-stok"><i class="fas fa-circle" style="color:#2b7a4b;"></i> 8 item</span>
+        <div class="produk-nama">Mouse Pro Silent</div>
+        <div class="produk-deskripsi">2.4G+BT, 4000 DPI, silent click</div>
+        <div class="produk-harga">Rp 395.000 <small>gratis batre</small></div>
+        <button class="btn-beli"><i class="fas fa-cart-plus"></i> Beli</button>
+      </div>
+      <!-- 6. Laptop gaming -->
+      <div class="produk-card">
+        <div class="produk-icon"><i class="fas fa-laptop"></i></div>
+        <span class="label-stok"><i class="fas fa-circle" style="color:#2b7a4b;"></i> ready</span>
+        <div class="produk-nama">ROG Strix G16</div>
+        <div class="produk-deskripsi">RTX 4060, i9, 32GB, 1TB SSD</div>
+        <div class="produk-harga">Rp 27.499.000 <small>+mouse</small></div>
+        <button class="btn-beli"><i class="fas fa-cart-plus"></i> Beli</button>
+      </div>
+      <!-- 7. SSD SATA -->
+      <div class="produk-card">
+        <div class="produk-icon"><i class="fas fa-sd-card"></i></div>
+        <span class="label-stok"><i class="fas fa-circle" style="color:#2b7a4b;"></i> 20+</span>
+        <div class="produk-nama">SSD SATA 480GB</div>
+        <div class="produk-deskripsi">2.5", 560/520 MB/s, low power</div>
+        <div class="produk-harga">Rp 699.000 <small>+kabel</small></div>
+        <button class="btn-beli"><i class="fas fa-cart-plus"></i> Beli</button>
+      </div>
+      <!-- 8. Adaptor & charger -->
+      <div class="produk-card">
+        <div class="produk-icon"><i class="fas fa-plug"></i></div>
+        <span class="label-stok"><i class="fas fa-circle" style="color:#2b7a4b;"></i> ready</span>
+        <div class="produk-nama">Adaptor 90W USB-C</div>
+        <div class="produk-deskripsi">PD 3.0, kompatibel laptop/tablet</div>
+        <div class="produk-harga">Rp 459.000 <small>kabel 2m</small></div>
+        <button class="btn-beli"><i class="fas fa-cart-plus"></i> Beli</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p><i class="fas fa-shield-alt"></i> 100% original · garansi resmi · <strong>Nyongsky Komputer</strong></p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+      <p><i class="fas fa-store"></i> Nyongsky 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
